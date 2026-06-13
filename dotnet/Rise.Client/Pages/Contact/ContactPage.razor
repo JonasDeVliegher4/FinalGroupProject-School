@@ -1,0 +1,49 @@
+﻿@page "/contact"
+@using Rise.Client.Pages.Contact.Components
+@using Rise.Client.Pages.Contact.InfoCinemas
+@using Rise.Client.Components
+
+<PageTitle>Contact Informatie</PageTitle>
+
+@if (IsLoading)
+{
+    <Loader/>
+}
+else
+{
+    <div class="paddingButtons">
+        <ButtonContact CssClass="mechelen" OnClick='() => ShowCinemaInfo("mechelen")' id="buttonMechelen">
+            Lumière Mechelen
+        </ButtonContact>
+        <ButtonContact CssClass="brugge" OnClick='() => ShowCinemaInfo("brugge")' id="buttonBrugge">
+            Lumière Brugge
+        </ButtonContact>
+        <ButtonContact CssClass="antwerpen" OnClick='() => ShowCinemaInfo("antwerpen")' id="buttonAntwerpen">
+            Lumière Antwerpen
+        </ButtonContact>
+        <ButtonContact CssClass="cartoon" OnClick='() => ShowCinemaInfo("cartoon")' id="buttonCartoon">
+            Cinema Cartoon's
+        </ButtonContact>
+    </div>
+
+    <div class="cartInfo">
+        @switch (selectedCinema)
+        {
+            case "mechelen":
+                <InfoMechelen />
+                break;
+            case "brugge":
+                <InfoBrugge />
+                break;
+            case "antwerpen":
+                <InfoAntwerpen />
+                break;
+            case "cartoon":
+                <InfoCartoons />
+                break;
+            default:
+                <p>Selecteer eerst een cinema om zijn informatie te zien.</p>
+                break;
+        }
+    </div>
+}

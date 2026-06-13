@@ -1,0 +1,109 @@
+.transparent-button {
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+  }
+  
+  .moviePoster {
+    cursor: pointer;
+  }
+  
+  .aspect-ratio-box {
+    position: relative;
+    width: 100%;
+    padding-bottom: 150%; /* 2:3 aspect ratio (height is 150% of width) */
+  }
+  
+  .aspect-ratio-box img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Zorgt ervoor dat de afbeelding goed past zonder de verhoudingen te verstoren */
+  }
+  
+  .medium-icon {
+    max-width: 30px;
+    max-height: 30px;
+    margin: 0 10px;
+  }
+  
+  .moviePosterSlide {
+    transition: transform 5s ease;
+  }
+  
+  .moviePoster.scale {
+    transform: scale(1.1);
+  }
+  
+  .poster-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+  
+  .fullscreen-poster {
+    width: 100%;
+    height: 500px;
+    transition: transform 1.5s ease-in-out;
+    object-fit: cover;
+  }
+  
+  .zoom-in {
+    animation: zoomIn 8s forwards;
+  }
+  
+  @keyframes zoomIn {
+    0% {
+      transform: scale(1);
+    }
+    100% {
+      transform: scale(1.05);
+    }
+  }
+  
+  .poster-title {
+    margin-bottom: 0px;
+  }
+  
+  .poster-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    padding: 32px;
+    z-index: 20;
+    width: 75%;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+  
+  .poster-synopsis {
+    font-size: 0.875rem;
+  }
+  
+  .arrow-buttons {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+  }
+  
+  select {
+    background-color: #fff;
+    border: 1px solid #ccc;
+    padding: 0.5rem;
+    border-radius: 0.25rem;
+    font-size: 1rem;
+    color: #333;
+  }
+  
+  select:focus {
+    outline: none;
+    border-color: #7e2c2c;
+    box-shadow: 0 0 0 3px rgba(126, 44, 44, 0.3);
+  }
+  

@@ -1,0 +1,87 @@
+@page "/registratie"
+@inject NavigationManager Navigation
+@using System.ComponentModel.DataAnnotations;
+@using Rise.Client.Auth
+
+<AuthorizeView>
+    <NotAuthorized Context="notAuthContext">
+        <div class="flex items-center justify-center min-h-screen bg-gray-100">
+        <div class="w-full max-w-md p-8 bg-white rounded-lg shadow-lg">
+        <h2 class="text-center text-2xl font-semibold text-gray-700 mb-6">Maak een nieuw account</h2>
+        <EditForm Model="@user" OnValidSubmit="@HandleValidSubmit">
+            <DataAnnotationsValidator />
+            <ValidationSummary />
+
+            <!-- Email veld -->
+            <div class="mb-4">
+                <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
+                <InputText
+                    id="email"
+                    class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 sm:text-sm"
+                    @bind-Value="user.Email"
+                    placeholder="vul je e-mail in" />
+            </div>
+
+            <!-- Wachtwoord veld -->
+            <div class="mb-4">
+                <label for="password" class="block text-sm font-medium text-gray-700">Wachtwoord</label>
+                <InputText
+                    id="password"
+                    type="password"
+                    class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 sm:text-sm"
+                    @bind-Value="user.Password"
+                    placeholder="vul je wachtwoord in" />
+                
+            </div>
+
+            <!-- Wachtwoord bevestigen veld -->
+            <div class="mb-4">
+                <label for="confirm-password" class="block text-sm font-medium text-gray-700">Wachtwoord bevestigen</label>
+                <InputText
+                    id="confirm-password"
+                    type="password"
+                    class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-red-500 sm:text-sm"
+                    @bind-Value="confirmPassword"
+                    placeholder="bevestig je wachtwoord" />
+                @if (!string.IsNullOrEmpty(confirmPassword) && user.Password != confirmPassword)
+                {
+                    <p class="text-red-500 text-sm mt-1">Wachtwoorden komen niet overeen!</p>
+                }
+            </div>
+
+            <!-- Dropdown voor cinema keuze -->
+            <div class="mb-4">
+                <label for="cinema" class="block text-sm font-medium text-gray-700">Kies je voorkeur voor een cinema</label>
+                <select
+                    id="cinema"
+                    @bind="user.PreferredCinema"
+                    class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 sm:text-sm">
+                    <option value="">Selecteer een optie</option>
+                    @foreach (var cinema in cinemas)
+                    {
+                        <option value="@cinema.Id">@cinema.Name</option>
+                    }
+                    <div>
+                        @user.PreferredCinema
+                    </div>
+                    @* @if (string.IsNullOrEmpty(user.PreferredCinema))
+                    {
+                        <p class="text-red-500 text-sm mt-1">Kies een cinema.</p>
+                    } *@
+                </select>
+                <ValidationMessage For="@(() => user.PreferredCinema)" />
+            </div>
+
+            <!-- Submit knop -->
+            <button type="submit"
+                    class="w-full py-2 px-4 bg-indigo-600 text-white font-medium rounded-lg shadow-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                Maak account
+            </button>
+        </EditForm>
+    </div>
+</div>
+    </NotAuthorized>
+    <Authorized>
+        <RedirectToHomepage />
+    </Authorized>
+</AuthorizeView>

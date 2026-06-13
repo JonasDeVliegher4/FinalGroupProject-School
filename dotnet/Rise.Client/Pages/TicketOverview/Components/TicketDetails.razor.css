@@ -1,0 +1,149 @@
+﻿body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f9f9f9; /* Optional background for better visibility */
+}
+
+.ticket-overview {
+    font-family: Arial, sans-serif;
+    width: 100%;
+    max-width: 600px;
+    margin: auto;
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    margin-top: 0;
+}
+
+.title {
+  color: #7e2c2c; /* Equivalent to Tailwind's text-blue-500 */
+  font-size: 1.5rem; /* Equivalent to text-2xl */
+  font-weight: bold;
+  margin-bottom: 1rem;
+  /*
+     Equivalent to mb-4 */
+}
+
+.button-container {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 300px; /* Equivalent to mb-4 */
+  margin-top: 1rem;
+  width: 100%; /* Ensure button container takes full width */
+}
+
+.ticket-button {
+  border: 1px solid #7e2c2c; /* Equivalent to border-blue-400 */
+  border-radius: 0.5rem; /* Equivalent to rounded-lg */
+  padding: 0.5rem 1rem; /* Equivalent to px-4 py-2 */
+  color: #7e2c2c; /* Equivalent to text-blue-500 */
+  font-size: 0.875rem; /* Equivalent to text-sm */
+  display: flex;
+  align-items: center;
+  gap: 0.25rem; /* Equivalent to space-x-1 */
+  cursor: pointer;
+}
+
+.icon {
+  width: 1rem; /* Equivalent to w-4 */
+  height: 1rem; /* Equivalent to h-4 */
+  color: #7e2c2c; /* Equivalent to text-blue-500 */
+}
+
+.ticket-card {
+    border: 1px solid #7e2c2c; /* Equivalent to border-blue-400 */
+    border-radius: 0.5rem; /* Equivalent to rounded-lg */
+    padding: 1rem; /* Equivalent to p-4 */
+    margin-bottom: 1rem; /* Equivalent to mb-4 */
+    background-color: white; /* Optional: for better contrast */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Optional: add shadow for depth */
+    width: 100%; /* Responsive width */
+    max-width: 500px; /* Fixed maximum width */
+    transition: height 0.3s ease; /* Smooth expansion for height */
+}
+
+.ticket-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+
+.movieTitle {
+  font-size: 1.125rem; /* Equivalent to text-lg */
+  font-weight: 600; /* Equivalent to font-semibold */
+}
+
+.ticket-datum {
+  font-size: 1rem; /* Equivalent to text-lg */
+  font-weight: 400; /* Equivalent to font-semibold */
+}
+
+.ticket-details {
+    display: flex;
+    flex-wrap: wrap; /* Enable wrapping */
+    gap: 1rem; /* Spacing between elements */
+}
+
+.film-poster {
+    flex: 0 0 auto; /* Prevent the poster from stretching */
+    max-width: 80px;
+    max-height: 120px;
+    object-fit: cover;
+    border-radius: 0.375rem; /* Equivalent to rounded-md */
+    border: 1px solid #d1d5db; /* Equivalent to border-gray-300 */
+}
+
+.ticket-info,
+.ticket-extra-info {
+    flex: 1; /* Full width in column layout */
+    font-size: 0.875rem; /* Equivalent to text-sm */
+}
+
+/* Min-width for large screens */
+@media (min-width: 1024px) {
+    .ticket-card {
+        min-width: 500px; /* Prevent cards from shrinking below this size */
+    }
+}
+
+.ticket-details {
+    display: flex;
+    flex-wrap: wrap; /* Wrap content for smaller screens */
+    gap: 1rem; /* Spacing between elements */
+    overflow: visible; /* Allow content to expand naturally */
+}
+
+.film-poster {
+    flex: 0 0 auto; /* Prevent the poster from stretching */
+    width: 80px; /* Fixed width */
+    height: 120px; /* Fixed height */
+    object-fit: cover; /* Maintain aspect ratio */
+    border-radius: 0.375rem; /* Rounded corners for the poster */
+    border: 1px solid #d1d5db; /* Light border for contrast */
+}
+
+.ticket-info,
+.ticket-extra-info {
+    flex: 1; /* Allow these sections to grow equally */
+    font-size: 0.875rem; /* Text size for readability */
+    min-width: 100px; /* Prevent collapsing too much on smaller screens */
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .ticket-card {
+        max-width: 100%; /* Full width on small screens */
+    }
+
+    .ticket-details {
+        flex-direction: column; /* Stack elements vertically on smaller screens */
+    }
+
+    .film-poster {
+        width: 60px; /* Smaller poster size */
+        height: 90px; /* Smaller poster height */
+    }
+}

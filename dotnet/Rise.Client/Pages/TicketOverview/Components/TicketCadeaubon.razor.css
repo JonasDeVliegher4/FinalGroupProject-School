@@ -1,0 +1,61 @@
+.cadeaubon {
+    font-family: Arial, sans-serif;
+    width: 100%;
+    max-width: 600px;
+    margin: auto;
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    margin-top: 25px;
+}
+
+.titel {
+  font-size: 1.5em;
+  color: #7e2c2c; /* Blue color for title */
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.blueBigSquare {
+  border: 2px solid #7e2c2c;
+  border-radius: 10px;
+  padding: 15px;
+  margin-bottom: 15px;
+}
+
+.voucher-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  font-weight: bold;
+  color: #000;
+}
+
+.availability {
+  font-size: 1em;
+}
+
+.icon {
+  width: 24px;
+  height: 24px;
+  transition: transform 0.3s ease; /* Smooth rotate animation */
+}
+
+.redeem-button {
+  margin-top: 10px;
+  padding: 10px 20px;
+  background-color: #7e2c2c;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1em;
+  font-weight: 600; /* Makes button text bold */
+  transition: background-color 0.3s ease;
+}
+
+.redeem-button:hover {
+  background-color: #551616; /* Darker blue on hover */
+}

@@ -1,0 +1,52 @@
+@using Rise.Shared.Showings
+@using System.Globalization
+
+<!-- Cinema Dropdown with updated styles -->
+<select @onchange="OnCinemaChanged" class="cinema-selector mt-0 border-none text-2xl font-bold" id="cinemaSelect">
+    <option value="">Kies Cinema</option>
+    @foreach (var cinema in cinemas)
+    {
+        <option value="@cinema.Id" selected="@(cinema.Id == SelectedCinemaId)">@cinema.Name</option>
+    }
+</select>
+
+<!-- Movie Schedule with updated styles -->
+@if (MovieSchedule != null && MovieSchedule.Any())
+{
+    <table class="w-full border-collapse">
+        <thead>
+            <tr>
+                <th class="py-2 text-center">Datum</th>
+                <th class="py-2 text-center">Showtimes</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var day in MovieSchedule)
+            {
+                <tr class="border-b border-gray-300">
+                    <td class="py-2 text-center">@day.Key</td>
+                    <td class="py-2 text-center">
+                        <div class="timeslot-container flex justify-center flex-wrap">
+                            @foreach (var time in day.Value)
+                            {
+                                <a href="https://tickets.lumierecinema.be/lumiere/nl/flow_configs/webshop/steps/start/show/" 
+                                   class="timeslot bg-red-800 text-white py-1 px-3 rounded-md cursor-pointer no-underline m-1 hover:bg-red-600" 
+                                   id="timeslot">
+                                   @time
+                                </a>
+                            }
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p class="text-lg font-semibold">Geen beschikbaar uren voor gekozen Cinema</p>
+}
+
+
+
+

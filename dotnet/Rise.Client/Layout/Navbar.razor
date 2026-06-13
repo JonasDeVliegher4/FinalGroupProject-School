@@ -1,0 +1,39 @@
+@using Rise.Client.Components
+@using Rise.Client.Pages.Registration
+
+<nav class="flex items-center justify-between bg-[#7E2C2C] p-4">
+    <!-- Logo Section -->
+    <div class="flex items-center">
+        <a href="/">
+            <img src="/img/Lumiere-logo.png" alt="Logo" class="h-10 w-auto" />
+        </a>
+    </div>
+
+    <!-- Searchbar Section -->
+    <div class="hidden lg:block">
+        <Searchbar />
+    </div>
+
+    <!-- Desktop Links and Actions -->
+    <div class="hidden lg:flex lg:items-center lg:space-x-4">
+        <LoginDisplay />
+        <RegistrationButton />
+        <a href="/programmas">
+            <img src="/img/icons8-calendar-50.webp" alt="Programma" class="h-6 w-6" />
+        </a>
+        <a href="/events">
+            <img src="/img/icons8-event-64.webp" alt="Events" class="h-6 w-6" />
+        </a>
+        <a href="/profile">
+            <img src="/img/user.webp" alt="User" class="h-6 w-6" />
+        </a>
+    </div>
+
+    <!-- Hamburger Menu for Mobile -->
+    <button class="lg:hidden text-white" @onclick="ToggleMenu">
+        <img src="/img/Hamburger_MD.webp" alt="Mobile_Menu">
+    </button>
+</nav>
+
+<!-- Sidebar for Mobile -->
+<NavMenu IsMenuOpen="isMenuOpen" IsMenuOpenChanged="OnMenuStateChanged" />

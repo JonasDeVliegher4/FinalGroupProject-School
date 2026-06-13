@@ -1,0 +1,9 @@
+﻿@using Rise.Client.Pages.MovieDetails.Components
+
+<div class="p-2">
+    <MovieInfoRow Title="Regisseurs" Id="directors" Value="@Directors" />
+    <MovieInfoRow Title="Tijdsduur" Id="duration" Value="@($"{Duration} min")" />
+    <MovieInfoRow Title="Taal" Id="language" Value="@Language" />
+    <MovieInfoRow Title="Ondertitels" Id="subtitles" Value="@Subtitles" />
+    <MovieInfoRow Title="Releasedatum" Id="releaseDate" Value="@ReleaseDate.ToString("dd MMMM, yyyy")" />
+</div>

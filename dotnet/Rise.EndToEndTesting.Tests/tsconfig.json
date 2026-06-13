@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "target": "ESNext",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "outDir": "./dist",
+    "baseUrl": "./",
+    "paths": {
+      "@playwright/*": [ "node_modules/@playwright/*" ]
+    }
+  },
+  "include": [ "**/*.ts" ],
+  "exclude": [ "node_modules" ]
+}

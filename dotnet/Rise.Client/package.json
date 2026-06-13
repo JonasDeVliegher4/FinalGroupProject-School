@@ -1,0 +1,12 @@
+{
+  "scripts": {
+    "build:css": "npx tailwindcss -i ./wwwroot/css/app.css -o ./wwwroot/css/app.output.css --minify",
+    "watch:css": "npx tailwindcss -i ./wwwroot/css/app.css -o ./wwwroot/css/app.output.css --watch"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.47",
+    "tailwindcss": "^3.4.13"
+  }
+}

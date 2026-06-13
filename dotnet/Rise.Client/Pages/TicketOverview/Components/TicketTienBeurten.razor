@@ -1,0 +1,37 @@
+﻿@using Microsoft.AspNetCore.Components;
+
+@if (IsLoading)
+{
+    <p class="text-gray-500">Bezig met het laden van je TienBeurtenKaarten...</p>
+}
+else if (tenaccesPassItems == null || !tenaccesPassItems.Any())
+{
+    <p class="text-gray-500">Je TienBeurtenKaarten zijn leeg.</p>
+}
+else
+{
+    <div class="ticket-overview">
+        <h2>Tienbeurtenkaarten</h2>
+
+
+            @foreach (var kaart in tenaccesPassItems)
+            {
+                <div class="tienBeurtenKaarten-section">
+                    <p>Geldig tot: @kaart.ValueDate.ToString("dd/MM/yyyy")</p>
+
+                    <div class="qr-code">
+                        <img src="@GenerateQRCodeUrl(kaart.Id.ToString())" alt="QR Code" />
+                    </div>
+
+                    <p>Aantal resterende beurten: @kaart.NumberOfUsesRemaining</p>
+
+                    @if (kaart.ValueDate >= DateTime.Now && kaart.NumberOfUsesRemaining >= 1)
+                    {
+                        <button class="gebruik-ticket-btn" @onclick="() => GebruikTicket(kaart)">
+                            Gebruik ticket
+                        </button>
+                    }
+                </div>
+            }
+    </div>
+}

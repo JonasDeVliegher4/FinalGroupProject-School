@@ -1,0 +1,48 @@
+
+# FROM node:14  # or whichever version of Node.js you need
+# WORKDIR /app
+# # Copy the package.json and package-lock.json files (if they exist)
+# COPY package*.json ./
+# RUN npm install
+
+
+# FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build-env
+# WORKDIR /App
+# COPY . ./
+# RUN dotnet publish Rise.Server/Rise.Server.csproj -c Release -o out
+
+
+# # Build runtime image
+# FROM mcr.microsoft.com/dotnet/aspnet:8.0 as final
+# WORKDIR /App
+# COPY --from=build-env /App/out .
+# ENTRYPOINT ["dotnet", "Rise.Server.dll"]
+
+# Stage 1: Node.js environment for Tailwind CSS
+FROM node:14 AS tailwind-build
+WORKDIR /app
+# Copy Node.js files for Tailwind setup
+COPY Rise.Client/package*.json ./
+RUN npm install
+
+# Copy the Tailwind configuration and CSS source files
+COPY Rise.Client/tailwind.config.js ./  
+COPY Rise.Client/wwwroot/css/app.css ./wwwroot/css/app.css 
+RUN npm run build:css        
+
+# Stage 2: .NET build environment
+FROM mcr.microsoft.com/dotnet/sdk:8.0 AS dotnet-build
+WORKDIR /App
+COPY . ./
+RUN dotnet restore Rise.Server/Rise.Server.csproj
+RUN dotnet publish Rise.Server/Rise.Server.csproj -c Release -o out
+
+# Stage 3: Final runtime image
+FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS final
+WORKDIR /App
+# Copy published .NET output
+COPY --from=dotnet-build /App/out .
+# Copy generated Tailwind CSS file to the runtime environment
+COPY --from=tailwind-build /app/wwwroot/css/app.output.css ./wwwroot/css/app.output.css
+# Set entry point
+ENTRYPOINT ["dotnet", "Rise.Server.dll"]

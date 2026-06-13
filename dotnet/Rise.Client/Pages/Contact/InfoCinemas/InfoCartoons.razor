@@ -1,0 +1,37 @@
+﻿@using Rise.Client.Pages.Contact.Components
+
+<div class="contact-info" id="infoCartoon">
+    <h3>Contactgegevens Cinema Cartoon's'</h3>
+    <p>
+        Je kan ons bereiken via <a href="mailto:info@cinemacartoons.be.">info@cinemacartoons.be.</a><br />
+        Elke dag telefonisch bereikbaar via 03 232 96 32, enkel tussen 14u en 22u.
+    </p>
+</div>
+
+<ScholenInfo Email="scholen@cinemacartoons.be" /> 
+
+<EventsInfo Email="events@cinemacartoons.be" />
+
+<OpeningsurenInfo 
+    EerstText="De cinema is elke dag open, ook tijdens vakanties en op feestdagen. De kassa is open en telefonisch bereikbaar:"
+    Uren="@Uren"
+    ExtraText="Indien je tussendoor wil langskomen voor het kopen van cadeaubonnen, kan je tijdens de openingsuren komen aankloppen bij ons kantoortje op de eerste verdieping."
+/>
+
+<div class="openingsuren-barKino">
+    <h3>Openingsuren Bar Kino</h3>
+    <ul>
+        <li>Maandag t/m woensdag van 13u30 tot 23u</li>
+        <li>Donderdag en zaterdag van 13u30 tot 01u</li>
+        <li>Zondag van 13u30 tot 23u</li>
+    </ul>
+</div>
+
+<ProgrammaInfo />
+
+<ZalenInfo 
+    Text="We beschikken over 3 zalen, allen uitgerust met digitale projectie."
+    zalen="@Zalen"
+/>
+
+<FactuurInfo Title="Stadsbioscoop Cartoon’s bv" RekeneingNummer="BTW BE 0541 850 512" />

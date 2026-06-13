@@ -1,0 +1,35 @@
+@page "/programmas"
+@using Rise.Client.Pages.Programmas.Components
+@using Rise.Client.Components.Buttons;
+
+<div class="ProgrammaTitle">
+    <h1>Programma's</h1>
+</div>
+
+<div class="program-container">
+    <!-- Date Selector -->
+    <div class="date-scroll">
+        @foreach (var date in AvailableDates)
+        {
+            <button class="date-button @(date == SelectedDate ? "active" : "")" 
+                    @onclick="() => FilterByDate(date)">
+                @date.ToString("ddd dd MMM")
+            </button>
+        }
+    </div>
+
+    <!-- Movies Section -->
+    <div class="movies-row">
+        @if (MoviesForSelectedDate.Count > 0)
+        {
+            @foreach (var movie in MoviesForSelectedDate)
+            {
+                <ProgrammaMovieCard Movie="movie" OnShowtimeSelected="GoToBooking" />
+            }
+        }
+        else
+        {
+            <p class="no-movies">Geen films beschikbaar op deze datum</p>
+        }
+    </div>
+</div>

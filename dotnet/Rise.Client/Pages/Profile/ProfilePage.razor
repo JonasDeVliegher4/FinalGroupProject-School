@@ -1,0 +1,95 @@
+@page "/profile"
+@using Rise.Client.Components
+@using Rise.Shared.Users
+@using Rise.Shared.Cinemas
+@using Rise.Client.Pages.TicketOverview
+@using Rise.Client.Pages.Wishlist.Components
+@using Rise.Client.Pages.Profile.Components
+@attribute [Authorize]
+
+<PageTitle>Profiel</PageTitle>
+
+@if (IsLoading)
+{
+    <Loader />
+}
+else
+{
+    <div class="flex flex-wrap mt-10">
+        <!-- Left Navigation Panel -->
+        <div class="w-full lg:w-1/5 border-r border-gray-300">
+            <button 
+                class="w-full py-4 px-2 text-left hover:bg-gray-100 border-r-4 focus:outline-none 
+                       @(IsUserDetailsActive ? "border-[#7e2c2c] text-[#7e2c2c]" : "border-transparent text-gray-700")"
+                @onclick="ShowUserDetails"
+                style="background: transparent; border-width: 2px;">
+                Mijn profiel
+            </button>
+            <button 
+                class="w-full py-4 px-2 text-left hover:bg-gray-100 border-r-4 focus:outline-none 
+                       @(IsTicketsActive ? "border-[#7e2c2c] text-[#7e2c2c]" : "border-transparent text-gray-700")"
+                @onclick="ShowTickets"
+                style="background: transparent; border-width: 2px;">
+                Tickets
+            </button>
+            <button 
+                class="w-full py-4 px-2 text-left hover:bg-gray-100 border-r-4 focus:outline-none 
+                       @(IsWishListActive ? "border-[#7e2c2c] text-[#7e2c2c]" : "border-transparent text-gray-700")"
+                @onclick="ShowWishList"
+                style="background: transparent; border-width: 2px;">
+                Wishlist
+            </button>
+        </div>
+
+        <!-- Main Content -->
+        <div class="w-full lg:w-4/5 p-6 bg-white rounded-lg shadow-md">
+            @if (ShowUserDetailsSection)
+            {
+                <div>
+                    <div class="mb-6">
+                        <h1 class="text-2xl font-bold">Profiel</h1>
+                        <hr class="border-t-2 border-black mt-1">
+                    </div>
+                    <EditForm Model="user" OnValidSubmit="@SaveProfile">
+                        <FluentValidationValidator />
+                        <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+                            <!-- Email Field -->
+                            <div>
+                                <label for="email" class="block font-medium text-gray-700">E-mailadres</label>
+                                <InputText id="email" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm h-8 pl-2" @bind-Value="user.Email" />
+                                <ValidationMessage For="() => user.Email" />
+                            </div>
+
+                            <!-- Cinema Voorkeur Field -->
+                            <div>
+                                <label for="cinema" class="block font-medium text-gray-700">Voorkeur Cinema</label>
+                                <InputSelect TValue="int?" id="cinema" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm h-8 pl-1" @bind-Value="user.FavoriteCinema">
+                                    <option value="">-- Selecteer Cinema --</option>
+                                    @foreach (var cinema in cinemas)
+                                    {
+                                        <option value="@cinema.Id">@cinema.Name</option>
+                                    }
+                                </InputSelect>
+                                <ValidationMessage For="() => user.FavoriteCinema" />
+                            </div>
+                        </div>
+
+                        <div class="mt-6 flex justify-between">
+                            <button type="submit" class="bg-blue-500 hover:bg-blue-700 px-4 py-2 text-white rounded">Opslaan</button>
+                            <button type="button" class="bg-red-500 hover:bg-red-700 px-4 py-2 text-white rounded" @onclick="CancelEdit">Annuleren</button>
+                        </div>
+                    </EditForm>
+                </div>
+            }
+            else if (ShowTicketsSection)
+            {
+               <TicketOverview />
+            } 
+            else if (ShowWishListSection)
+            {
+                <h1 class="text-2xl font-bold mb-4">Wishlist</h1>
+                <MovieWishList></MovieWishList>
+            }
+        </div>
+    </div>
+}

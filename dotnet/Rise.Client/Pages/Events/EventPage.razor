@@ -1,0 +1,35 @@
+@page "/events"
+
+@using Rise.Client.Pages.Events.Components
+@using Rise.Client.Components
+@using Rise.Shared.Events
+
+
+<h1 style="font-size: 2rem; font-weight: 700; margin-left: 1rem;">Toekomstige evenementen</h1>
+
+
+@if (IsLoading)
+{
+    <Loader/>
+}
+else if (Events.Any())
+{
+    <div class="p-6">
+        @foreach (var eventItem in Events.Where(e => e.Date > DateTime.Now).OrderBy(e => e.Date))
+        {
+            <EventCard 
+                Poster="@eventItem.Poster" 
+                Title="@eventItem.Titel" 
+                Date="@eventItem.Date" 
+                Location="@eventItem.Location" 
+                Description="@eventItem.Description" 
+                Price="@eventItem.Price" />
+        }
+    </div>
+}
+else
+{
+    <p class="p-6">Er zijn momenteel geen toekomstige evenementen beschikbaar.</p>
+}
+
+

@@ -1,0 +1,38 @@
+@page "/film-info/{showId:int}"
+@using System.Globalization
+@using Rise.Client.Pages.MovieDetails.Components
+
+<PageTitle>Film Details</PageTitle>
+
+<div class="pt-12 grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-screen-2xl mx-auto px-4 md:px-8">
+    @if (show != null)
+    {
+        @* <MoviePoster Title="@show.Titel" Poster="@show.Poster" ShowId="@showId" WishlistStatusChange="AddToWishlist"/> *@
+        <MoviePoster Title="@show.Titel" Poster="@show.Poster" ShowId="@showId" WishlistStatusChange="@(async (int selectedShowId) => await AddToWishlist(selectedShowId))"/>
+        <MovieSynopsis Synopsis="@show.Synopsis" TrailerLink="@show.TrailerUrl"/>
+        <div class="flex gap-5 pb-4">
+            <div class="w-px h-full bg-black"></div>
+            <div class="flex flex-col">
+                <MovieInfo 
+                    Directors="@show.Directors" 
+                    Duration="@show.Duration"
+                    Language="@show.Language" 
+                    Subtitles="@show.Subtitles" 
+                    ReleaseDate="@show.ReleaseDate"
+                    />
+            </div>
+        </div>
+    }
+    else
+    {
+        <p>Loading film details...</p>
+    }
+</div>
+
+<div class="max-w-screen-2xl mx-auto px-4 md:px-8 pb-4 md:pb-8">
+    @if (showing != null)
+    {
+        <Timeslot ShowId="@showId"/>
+        <p id="price">Prijs: @showing.Price €</p>
+    }
+</div>

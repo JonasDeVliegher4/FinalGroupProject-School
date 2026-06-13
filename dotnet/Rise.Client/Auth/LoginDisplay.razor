@@ -1,0 +1,33 @@
+@using Microsoft.AspNetCore.Authorization
+@using Microsoft.AspNetCore.Components.WebAssembly.Authentication
+@inject NavigationManager Navigation
+
+<AuthorizeView>
+    <Authorized>
+        <div class="flex flex-col lg:flex-row lg:items-center items-start lg:space-x-2">
+            <span class="text-white font-medium text-lg">
+                @if (context.User.Identity != null && !string.IsNullOrEmpty(context.User.Identity.Name))
+                {
+                    var email = context.User.Identity.Name;
+                    var firstName = email.Split('@')[0].Split('.')[0];
+
+                    // Check if firstName is not empty or null before accessing the first character.
+                    var capitalizedFirstName = !string.IsNullOrEmpty(firstName)
+                        ? char.ToUpper(firstName[0]) + firstName.Substring(1)
+                        : string.Empty;
+
+                    @capitalizedFirstName
+                }
+            </span>
+            <button class="lg:px-3 py-2 text-white text-lg hover:text-blue-600 font-medium"
+                    @onclick="BeginLogOut">
+                Log out
+            </button>
+        </div>
+    </Authorized>
+    <NotAuthorized>
+        <a href="authentication/login" class="text-white text-lg hover:text-blue-600 font-medium">
+            Log in
+        </a>
+    </NotAuthorized>
+</AuthorizeView>

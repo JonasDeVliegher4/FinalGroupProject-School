@@ -1,0 +1,29 @@
+﻿<div class="bg-gray-100 w-full py-5 px-5 md:px-24 flex flex-col items-center">
+    <div class="flex grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 md:gap-12 py-2 md:py-5 px-5 md:px-24">
+        @if (cinemas == null)
+        {
+            <p>Loading cinemas...</p>
+        }
+        else
+        {
+            @foreach (var cinema in cinemas)
+            {
+                <div class="flex flex-col items-start">
+                    <img src="@GetLogo(cinema.Name)" alt="@cinema.Name Logo" class="h-12" />
+                    <div class="text-start">
+                        <p><strong>@cinema.Name</strong></p>
+                        <p>@cinema.Address.Street @cinema.Address.Nr</p>
+                        <p class="pb-4">@cinema.Address.PostalCode @cinema.Address.City</p>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+
+    <div class="flex justify-center w-full py-5">
+        <ul class="list-none flex gap-4">
+            <li><a href="programmas" class="text-gray-700 hover:underline">Programma</a></li>
+            <li><a href="contact" class="text-gray-700 hover:underline">Contact</a></li>
+        </ul>
+    </div>
+</div>

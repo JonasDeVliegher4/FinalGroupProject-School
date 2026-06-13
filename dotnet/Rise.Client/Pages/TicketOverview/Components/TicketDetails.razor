@@ -1,0 +1,54 @@
+<div class="ticket-overview">
+    <h2 class="title">Gekochte tickets</h2>
+
+    @if (IsLoading)
+    {
+        <p>Loading...</p>
+    }
+    else if (tickets == null || !tickets.Any())
+    {
+        <p>No tickets available.</p>
+    }
+    else
+    {
+        @foreach (var ticket in tickets)
+        {
+
+            @if (ticketStates.ContainsKey(ticket.Id))
+            {
+                <div class="ticket-card">
+                    <div class="ticket-header" @onclick="() => ToggleTicket(ticket.Id)">
+                        <span class="ticket-datum">
+                            <p class="movieTitle">@ticket.Showing.Show.Titel</p> 
+                            @ticket.Showing.ShowDate.ToString("dd/MM/yyyy - HH:mm")
+                        </span>
+                        <svg class="icon" style="@(ticketStates[ticket.Id] ? "transform: rotate(180deg);" : "transform: rotate(0deg);")"
+                             xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </div>
+
+                    @if (ticketStates[ticket.Id])
+                    {
+                        <div class="ticket-details">
+                            <img src="@ticket.Showing.Show.Poster" alt="Film Poster" class="film-poster" />
+                            <div class="ticket-info">
+                                <p><strong>Film:</strong> @ticket.Showing.Show.Titel</p>
+                                <p><strong>Cinema:</strong> @ticket.Showing.Cinema?.Name</p>
+                                <p><strong>Prijs:</strong> €@ticket.Showing.Price</p>
+                            </div>
+                            <div class="ticket-extra-info">
+                                <p><strong>Zaal:</strong> @ticket.Showing.Screen?.Name</p>
+                                <p><strong>Speelduur:</strong> @ticket.Showing.Show.Duration Min</p>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <p>Geen ticket details beschikbaar</p>
+            }
+        }
+    }
+</div>

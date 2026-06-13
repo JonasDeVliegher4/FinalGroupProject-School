@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="com_auth0_scheme">app</string>
+    <string name="com_auth0_domain">dev-nl6jz5x8rmwhoxha.us.auth0.com</string>
+    <string name="com_auth0_audience">https://localhost:5001</string>
+    <string name="com_auth0_client_id">4Am7Yk2YCtsFS1LUqmHBLkA6TL3Irc2u</string>
+</resources>

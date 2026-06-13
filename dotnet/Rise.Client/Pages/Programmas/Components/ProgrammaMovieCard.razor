@@ -1,0 +1,15 @@
+﻿@using Rise.Client.Components.Buttons
+
+<div class="movie-card">
+    <img src="@Movie.Poster" alt="@Movie.Titel" class="movie-poster" />
+    <div class="movie-info">
+        <h3>@Movie.Titel</h3>
+        @foreach (var showing in Movie.Showings)
+
+        {
+            <BekijkButton OnClick="@(() => OnShowtimeSelected.InvokeAsync(showing.Show.Id))">
+                @showing.ShowTime.ToString("HH:mm") - Bekijk
+            </BekijkButton>
+        }
+    </div>
+</div>

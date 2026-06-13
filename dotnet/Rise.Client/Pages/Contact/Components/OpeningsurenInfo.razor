@@ -1,0 +1,15 @@
+﻿<div class="openingsuren">
+    <h3>Openingsuren</h3>
+    <p>@EerstText</p>
+    <ul>
+        @foreach (var uur in Uren)
+        {
+            <li>@uur</li>
+        }
+    </ul>
+
+    @if (!string.IsNullOrEmpty(ExtraText))
+    {
+        <p>@ExtraText</p>
+    }
+</div>

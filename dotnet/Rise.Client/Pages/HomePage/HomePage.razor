@@ -1,0 +1,101 @@
+@page "/"
+
+@using Rise.Client.Components.Buttons
+@using Rise.Client.Components.Icons
+@using Rise.Client.Components
+@using Microsoft.AspNetCore.Components;
+
+<PageTitle>Home</PageTitle>
+
+<!-- Poster navigatie -->
+<div class="poster-container mt-0 mb-6 overflow-hidden relative">
+    <!-- Knoppen voor het wisselen van posters -->
+    <div class="arrow-buttons absolute z-50">
+        <BannerButton OnClick="ShowPreviousPoster" AltText="links nextIcon"><img src="@ImageSrc" class="transform rotate-180" id="previousPosterBtn" /></BannerButton>
+        <BannerButton OnClick="ShowNextPoster" AltText="rechts nextIcon"><img src="@ImageSrc" id="nextPosterBtn" /> </BannerButton>
+    </div>
+
+    <!-- Afbeelding van de poster -->
+    <a href="/film-info/@shownShow?.Id">
+        <img src="@shownShow?.ShowShot" alt="show Poster" class="fullscreen-poster moviePosterSlide @zoomClass" id="posterRotator" />
+    </a>
+
+    <!-- Informatie (titel, knop en synopsis) links onderaan -->
+    <div class="poster-info absolute bottom-0 left-0 p-4 z-20 text-white flex flex-col justify-end">
+        <h3 class="poster-title text-xl font-bold" id="showTitel">@shownShow?.Titel</h3>
+        <div class="poster-synopsis mt-0.25">@shownShow?.Synopsis</div>
+        <!--<TicketsAndInfoButton Href="@getUrlSlide()" /> -->
+    </div>
+</div>
+
+<!-- Hoofdinhoud -->
+<div class="flex items-center justify-center mt-6">
+    <div class="p-4" style="p-4 max-w-screen-lg w-full">
+<!-- Navbar en selectie (Responsive Filters Section) -->
+  <!-- Navbar en selectie -->
+        <div class="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0 mb-4 bg-[#7E2C2C] p-4 rounded-lg shadow-md">
+            <div class="flex flex-col md:flex-row items-center space-x-2 lg:space-x-4">
+                <label for="date" class="text-m font-medium text-white">
+                    Speelt op
+                </label>
+                <select id="date" @bind="selectedDateOption" class="rounded-md p-2 md:p-1">
+                    <option value="">Selecteer een datum</option> <!-- Lege optie toevoegen -->
+                    <option value="today">Vandaag</option>
+                    <option value="tomorrow">Morgen</option>
+                    <option value="dayAfterTomorrow">Overmorgen</option>
+                    @foreach (var date in availableDates)
+                    {
+                        <option value="@date.ToString("yyyy-MM-dd")">@date.ToShortDateString()</option>
+                    }
+                </select>
+            </div>
+
+            <div class="flex flex-col md:flex-row items-center space-x-2 lg:space-x-4">
+                <label for="cinema" class="text-m font-medium text-white">
+                    In cinema
+                </label>
+                <select id="cinema" @bind="selectedCinemaId" class="rounded-md p-2 md:p-1">
+                    <option value="0">Selecteer een cinema</option> <!-- Lege optie toevoegen -->
+                    @foreach (var cinema in cinemas)
+                    {
+                        <option value="@cinema.Id">@cinema.Name</option>
+                    }
+                </select>
+            </div>
+
+            <!-- Toepassen en resetten knoppen -->
+            <div class="flex space-x-2 mt-4 md:mt-0 lg:space-x-6">
+                <button class="bg-green-500 text-white px-4 py-2 rounded-md hover:bg-green-600 w-full md:w-auto" @onclick="ApplyFilters">
+                    Toepassen
+                </button>
+                <button class="bg-red-500 text-white px-4 py-2 rounded-md hover:bg-red-600 w-full md:w-auto" @onclick="ResetFilters">
+                    Reset
+                </button>
+            </div>
+        </div>
+
+
+
+        @if (filteredShows != null && !filteredShows.Any())
+        {
+            <div class="flex items-center justify-center w-screen h-screen">
+                <p class="text-2xl font-bold text-black text-center">
+                    Geen shows beschikbaar voor de geselecteerde filters.
+                </p>
+            </div>
+        }
+        else
+        {
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 grid-cols-1 gap-4 px-2">
+                @foreach (var show in filteredShows)
+                {
+                    <MovieCard ShowId="@show.Id" 
+                    Poster="@show.Poster" 
+                    Title="@show.Titel" 
+                    WishlistStatusChange="whishlistStatusChange" 
+                    OnButtonClick="GoToBooking"/>
+                }
+            </div>
+        }
+    </div>
+</div>

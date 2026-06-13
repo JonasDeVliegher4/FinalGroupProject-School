@@ -1,0 +1,118 @@
+<resources>
+    <string name="app_name">Vision</string>
+
+    <!--
+             VisionBottomAppBar Strings
+    -->
+    <string name="appbar_icon_calendar_description">ga naar Kalender</string>
+    <string name="appbar_icon_home_description">ga naar Home</string>
+    <string name="appbar_icon_task_description">ga naar Todo</string>
+
+    <!--
+             DatePickerDialog Strings
+    -->
+    <string name="dialog_confirm">confirm</string>
+
+
+    <!--
+                 VisionTopAppBar Strings
+        -->
+    <string name="appbar_image_logo_description">Logo</string>
+
+
+    <!--
+             HomePage Strings
+    -->
+    <string name="home_title">Home</string>
+
+    <!--
+            GreetingAndOverview Strings   %1$s
+   -->
+    <string name="greeting">Welkom!</string>
+    <string name="afspraken">Afspraken van vandaag:</string>
+    <!--
+                 CalendarPage Strings
+        -->
+    <string name="calendar_title">Kalender</string>
+    <string name="calendar_icon_up_description">Up</string>
+    <string name="calendar_icon_down_description">Down</string>
+    <string name="calendar_button_reload">Reload</string>
+    <string name="calendar_is_loading">Loading...</string>
+    <string name="calendar_no_tasks">Geen afspraken op deze datum</string>
+    <!--
+                 TaskDialog Strings
+        -->
+    <string name="task_patient">Patiënt</string>
+    <string name="task_doctor">Dokter</string>
+    <string name="task_hour">Uur</string>
+
+
+    <!--
+                ChatPage Strings
+       -->
+    <string name="chat_title">Chat</string>
+
+    <!--
+                CreateEdotDialog Strings
+       -->
+    <string name="create_title">Add TODO</string>
+    <string name="edit_title">Edit TODO</string>
+
+    <string name="create_edit_titel">Titel</string>
+    <string name="create_edit_voor_staff">Voor</string>
+    <string name="create_edit_beschrijving">Beschrijving</string>
+
+
+    <!--
+            Todo_tasks Strings
+   -->
+    <string name="todo_title">TODO</string>
+    <string name="todo_receiverName">Voor</string>
+    <string name="todo_deadline">Deadline</string>
+    <string name="todo_makerName">Gemaakt door</string>
+    <string name="todo_noTodo">Er zijn geen todo\'s meer</string>
+    <string name="todo_no_internet">Kan bewerking niet uitvoeren zonder internet</string>
+    <string name="todo_icon_add_description">Todo Aanmaken</string>
+    <string name="todo_icon_edit_description">Todo Aanpassen</string>
+    <string name="todo_offline_notification">Gelieve verbonden te zijn met het internet om een Todo aan te kunnen maken.</string>
+    <string name="todo_dialog_description">Create Edit dialog</string>
+    <string name="todo_icon_refresh_description">Refresh</string>
+
+
+
+
+
+    <!--
+             DatePicker Strings
+    -->
+    <string name="button_previous_description">Previous</string>
+    <string name="button_next_description">Previous</string>
+    <string name="date_month_invalid">Invalid Month</string>
+
+    <string-array
+        name="date_month_names">
+        <item>Januari</item>
+        <item>Februari</item>
+        <item>Maart</item>
+        <item>April</item>
+        <item>Mei</item>
+        <item>Juni</item>
+        <item>Juli</item>
+        <item>Augustus</item>
+        <item>September</item>
+        <item>Oktober</item>
+        <item>November</item>
+        <item>December</item>
+    </string-array>
+
+    <string-array
+        name="date_day_names">
+        <item>Ma</item>
+        <item>Di</item>
+        <item>Wo</item>
+        <item>Do</item>
+        <item>Vr</item>
+        <item>Za</item>
+        <item>Zo</item>
+    </string-array>
+</resources>

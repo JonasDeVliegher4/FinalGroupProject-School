@@ -1,0 +1,33 @@
+﻿@using Rise.Shared.Shows
+@using Blazored.Typeahead
+
+<div class="flex items-center space-x-2">
+    <BlazoredTypeahead
+                   SearchMethod="GetShowByTitle"
+                   TValue="ShowDto.Index"
+                   TItem="ShowDto.Index"
+                   @bind-Value="selectedShow"
+                   placeholder="Zoek naar een film"
+                   Debounce="500">
+        <!-- Template voor geselecteerd item -->
+        <SelectedTemplate>
+            <div class="flex items-center space-x-4">
+                <div class="text-white">@context.Titel</div>
+            </div>
+        </SelectedTemplate>
+        <!-- Template voor zoekresultaten -->
+        <ResultTemplate>
+            <a href="/film-info/@context.Id" class="flex items-center space-x-4 bg-white p-4 rounded-lg">
+                <img src="@context.Poster" alt="@context.Titel" class="h-24 w-24 rounded-lg" />
+                <div>
+                    <div class="text-black font-bold">@context.Titel</div>
+                </div>
+            </a>
+        </ResultTemplate>
+        <!-- Template als er geen resultaten zijn -->
+        <NotFoundTemplate>
+            <div class="text-gray-500">Er bestaan geen films met die titel.</div>
+        </NotFoundTemplate>
+    </BlazoredTypeahead>
+    <img src="/img/search.webp" alt="Search" class="h-6 w-6 cursor-pointer" @onclick="PerformSearch" />
+</div>

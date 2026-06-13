@@ -1,0 +1,24 @@
+@if (IsLoading)
+{
+    <p class="text-gray-500">Cadeaubonnen laden...</p>
+}
+else if (GiftCards == null || !GiftCards.Any())
+{
+    <p class="text-gray-500">Geen cadeaubonnen beschikbaar</p>
+}
+else
+{
+    <div class="cadeaubon">
+        <div class="titel">
+            Cadeaubonnen
+        </div>
+        @foreach (var card in GiftCards)
+        {
+            <div class="blueBigSquare">
+                <div class="voucher-header">
+                    <span class="availability">Geldig tot: @card.ValueDate.ToString("dd/MM/yyyy")</span>
+                </div>
+            </div>
+        }
+    </div>
+}

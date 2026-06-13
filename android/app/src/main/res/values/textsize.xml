@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <integer name="title_size">24</integer>
+    <integer name="daytaskitem_time_size">14</integer>
+    <integer name="daytaskitem_doctorname_size">14</integer>
+</resources>

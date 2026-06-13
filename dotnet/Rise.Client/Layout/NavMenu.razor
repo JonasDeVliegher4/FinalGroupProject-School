@@ -1,0 +1,28 @@
+﻿@using Rise.Client.Components;
+
+<div class="fixed z-50 top-0 right-0 h-full bg-[#7E2C2C] w-64 p-4 transform transition-transform duration-300 ease-in-out" style="@GetMenuStyle()">
+    <button class="text-white mb-4 flex flex-row" @onclick="CloseMenu">
+        <img src="/img/Close_SM.webp"/>
+        Sluiten
+    </button>
+    <div>
+        <LoginDisplay />
+    </div>
+    <div class="mt-4 mb-4">
+        <Searchbar />
+    </div>
+    <div class="space-y-4 flex flex-col pt-2">
+        <a href="/programmas" class="text-white hover:underline" @onclick="CloseMenu">
+            <img src="/img/icons8-calendar-50.webp" alt="Programma" class="h-6 w-6 inline-block mr-2" />
+            Programma
+        </a>
+        <a href="/events" class="text-white hover:underline" @onclick="CloseMenu">
+           <img src="/img/icons8-event-64.webp" alt="Events" class="h-6 w-6 inline-block mr-2" />
+           Events
+        </a>
+        <a href="/profile" class="text-white hover:underline" @onclick="CloseMenu">
+           <img src="/img/user.webp" alt="User" class="h-6 w-6 inline-block mr-2" />
+           Profiel
+        </a>
+    </div>
+</div>
